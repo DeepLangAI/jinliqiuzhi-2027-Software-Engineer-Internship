@@ -11,21 +11,32 @@ const ORG = 'https://github.com/DeepLangAI';
 const PAGE_SIZE = 100; // 开放接口单页上限
 const MAX_PER_COMPANY = 5; // 同一公司最多 5 条，避免一家批量发布的公司占满清单（12-16 首跑时一家占了几十条）
 
-// 分方向仓库照 jobright 按方向 × 校招 / 实习拆（2026-12-16 郭俊枫提出），只拆岗位量够的 8 个方向
+// 分方向仓库对齐网站的岗位方向页（/jobs/directions/<campus|intern>/<site>.html，二级职类粒度，jobright 也是这个粒度）。
+// 2026-12-16 郭俊枫要求按梅老师的百度关键词词表和网站 SEO 做法规划；近 30 天不到 50 条的方向、类型不建仓库。
+// paths 是开放接口的 category_paths（「一级>二级」，多个取并集）；网站没有对应方向页的用 sitePath。
 const DIRECTIONS = [
-  { slug: 'Tech', category: '技术', name: '技术' },
-  { slug: 'Product', category: '产品', name: '产品' },
-  { slug: 'Design', category: '设计', name: '设计' },
-  { slug: 'Operations', category: '客服/运营', name: '运营客服' },
-  { slug: 'Marketing', category: '市场/公关/广告', name: '市场公关' },
-  { slug: 'HR-Finance-Admin', category: '人力/财务/行政', name: '人力财务行政' },
-  { slug: 'Sales', category: '销售', name: '销售' },
-  { slug: 'Finance', category: '金融', name: '金融' },
+  { slug: 'Software-Engineer', name: '软件开发', paths: ['技术>后端开发', '技术>前端/移动开发'], site: 'backend' },
+  { slug: 'AI', name: '人工智能', paths: ['技术>人工智能'], site: 'ai' },
+  { slug: 'Data', name: '数据', paths: ['技术>数据'], site: 'data' },
+  { slug: 'QA', name: '测试', paths: ['技术>测试'], site: 'qa' },
+  { slug: 'DevOps', name: '运维技术支持', paths: ['技术>运维/技术支持'], site: 'devops' },
+  { slug: 'Hardware', name: '电子硬件', paths: ['技术>电子/硬件开发'], site: 'hardware' },
+  { slug: 'Product-Manager', name: '产品经理', paths: ['产品>产品经理'], site: 'product' },
+  { slug: 'Operations', name: '运营客服', paths: ['客服/运营>运营', '客服/运营>客服'], site: 'operations', note: '含新媒体运营、电商运营、直播运营、客服等岗位' },
+  { slug: 'Marketing', name: '市场营销', paths: ['市场/公关/广告>市场营销'], site: 'marketing' },
+  { slug: 'Accounting', name: '财务', paths: ['人力/财务/行政>财务'], site: 'finance' },
+  { slug: 'Sales', name: '销售', paths: ['销售'], sitePath: '/jobs/xiaoshou/' },
+  { slug: 'Securities', name: '证券基金期货', paths: ['金融>证券/基金/期货'], site: 'securities', types: ['Internship'] },
+  { slug: 'Mechanical', name: '机械', paths: ['生产制造>机械设计/制造'], site: 'mechanical', types: ['Campus'] },
+  { slug: 'Electrical', name: '电气自动化', paths: ['生产制造>电气/自动化'], site: 'electrical', types: ['Campus'] },
+  { slug: 'Automotive', name: '汽车', paths: ['生产制造>汽车研发/制造'], site: 'auto', types: ['Campus'] },
+  { slug: 'Biopharma', name: '生物医药', paths: ['医疗健康>生物医药'], site: 'biopharma', types: ['Campus'] },
 ];
 const TYPES = [
   { slug: 'Campus', value: 'campus', name: '校招' },
   { slug: 'Internship', value: 'intern', name: '实习' },
 ];
+const built = (d, t) => !d.types || d.types.includes(t.slug);
 const INDEX_REPO = 'jinliqiuzhi-2027-Campus-Jobs';
 const repoOf = (d, t) => `jinliqiuzhi-2027-${d.slug}-${t.slug}`;
 
@@ -33,38 +44,41 @@ if (!KEY) throw new Error('缺少环境变量 JINLI_API_KEY');
 const config = JSON.parse(await readFile('config.json', 'utf8'));
 const direction = config.direction && DIRECTIONS.find((d) => d.slug === config.direction);
 const type = config.type && TYPES.find((t) => t.slug === config.type);
-if (config.direction && (!direction || !type)) throw new Error(`config.json 无效：${JSON.stringify(config)}`);
+if (config.direction && (!direction || !type || !built(direction, type))) throw new Error(`config.json 无效：${JSON.stringify(config)}`);
 
-// 总仓库：近 7 天、300 条、按一级职类分组；分方向仓库一周新岗位少，放宽到近 30 天、200 条、按二级方向分组
-// （2026-12-16 牛马方案，郭俊枫定「按推荐来」）
+// 总仓库：近 7 天、300 条、按一级职类分组；分方向仓库一周新岗位少，放宽到近 30 天、200 条
+// （2026-12-16 牛马方案，郭俊枫定「按推荐来」）。只含一个二级职类的按三级职类分组，其余按二级分组。
 const plan = direction
   ? {
-    windowDays: 30, maxJobs: 200, maxPages: 5, groupBy: 'subcategory',
-    recruitTypes: type.value, categoryPath: direction.category,
+    windowDays: 30, maxJobs: 200, maxPages: 3,
+    groupBy: direction.paths.length === 1 && direction.paths[0].includes('>') ? 'category_l3' : 'subcategory',
+    recruitTypes: type.value, categoryPaths: direction.paths,
     campaign: `2027_${direction.slug}_${type.slug}`.toLowerCase(),
     title: `2027 ${direction.name}${type.name}岗位清单（每日更新）`,
-    scope: `${direction.name}方向的${type.name}岗位`,
+    scope: `${direction.name}方向的${type.name}岗位${direction.note ? `（${direction.note}）` : ''}`,
   }
   : {
     windowDays: 7, maxJobs: 300, maxPages: 10, groupBy: 'category',
-    recruitTypes: 'campus,intern', categoryPath: null,
+    recruitTypes: 'campus,intern', categoryPaths: [],
     campaign: '2027_campus',
     title: '2027 校招、秋招、实习岗位清单（每日更新）',
     scope: '校招和实习岗位',
   };
-// 接口调用量：总仓库每天最多 10 次、分方向每个最多 5 次，合计每月不超过约 2700 次，在后台给这把密钥的月额度 3000 次以内
+// 接口调用量：总仓库每天最多 10 次、27 个分方向仓库每个最多 3 次，合计每月不超过约 2730 次，在后台给这把密钥的月额度 3000 次以内
 
 const beijingDate = (date) => new Date(date.getTime() + 8 * 3600_000).toISOString().slice(0, 10);
 const today = beijingDate(new Date());
+// 请求号每次运行都不同：接口按请求号去重，同一天重跑（手动触发、GitHub 重试）用日期做请求号会被拒（12-16 实测 409）
+const RUN = process.env.GITHUB_RUN_ID ? `${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}` : `local-${Date.now()}`;
 const from = beijingDate(new Date(Date.now() - (plan.windowDays - 1) * 86400_000));
 
 async function page(n) {
   const params = new URLSearchParams({
     recruit_types: plan.recruitTypes, posted_from: from, posted_to: today, sort: 'recent', page: String(n), size: String(PAGE_SIZE),
   });
-  if (plan.categoryPath) params.set('category_paths', plan.categoryPath);
+  for (const path of plan.categoryPaths) params.append('category_paths', path);
   const res = await fetch(`${API}/jobs?${params}`, {
-    headers: { Authorization: `Bearer ${KEY}`, 'X-Request-Id': `github-joblist-${plan.campaign}-${today}-${n}` },
+    headers: { Authorization: `Bearer ${KEY}`, 'X-Request-Id': `github-joblist-${plan.campaign}-${RUN}-${n}` },
   });
   if (!res.ok) throw new Error(`岗位接口 ${res.status}：${(await res.text()).slice(0, 300)}`);
   return res.json();
@@ -121,10 +135,17 @@ const sections = [...ranked.slice(0, 8), ...(rest.length ? [['其他', rest]] : 
 // 同 GitHub 生成标题锚点的规则：转小写、去掉字母数字空格连字符以外的字符、空格换连字符
 const anchor = (name) => name.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-');
 const cta = `${SITE}/auto-apply.html?utm_source=github&utm_medium=readme_cta&utm_campaign=${plan.campaign}`;
+const cell = (d, t) => {
+  if (!built(d, t)) return '—';
+  if (d === direction && t === type) return '**本页**';
+  return `[${d.name}${t.name}](${ORG}/${repoOf(d, t)})`;
+};
 const nav = `| 方向 | 校招 | 实习 |
 |---|---|---|
-${DIRECTIONS.map((d) => `| ${d.name} | ${TYPES.map((t) => (d === direction && t === type ? '**本页**' : `[${d.name}${t.name}](${ORG}/${repoOf(d, t)})`)).join(' | ')} |`).join('\n')}
+${DIRECTIONS.map((d) => `| ${d.name} | ${TYPES.map((t) => cell(d, t)).join(' | ')} |`).join('\n')}
 | 全部方向 | [近 7 天新岗位汇总](${ORG}/${INDEX_REPO}) | |`;
+// 链回网站同方向的页面，让 GitHub 上的外链给网站方向页带权重
+const sitePage = direction && `${SITE}${direction.site ? `/jobs/directions/${type.value}/${direction.site}.html` : direction.sitePath}?utm_source=github&utm_medium=readme_site&utm_campaign=${plan.campaign}`;
 
 const readme = `# ${plan.title}
 
@@ -133,7 +154,7 @@ const readme = `# ${plan.title}
 最近更新：${today}（北京时间）
 
 > 一份简历批量投递这些岗位：[锦鲤求职 AI 自动网申](${cta})，AI 帮你在企业官网填表，登录、验证码和最终提交由你本人确认。
-
+${sitePage ? `\n按城市筛选更多${direction.name}${type.name}岗位：[锦鲤求职 · ${direction.name}${type.name}岗位](${sitePage})\n` : ''}
 ## 按方向看
 
 ${nav}
