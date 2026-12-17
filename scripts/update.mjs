@@ -25,7 +25,7 @@ const DIRECTIONS = [
   { slug: 'Operations', name: '运营客服', paths: ['客服/运营>运营', '客服/运营>客服'], site: 'operations', note: '含新媒体运营、电商运营、直播运营、客服等岗位' },
   { slug: 'Marketing', name: '市场营销', paths: ['市场/公关/广告>市场营销'], site: 'marketing' },
   { slug: 'Accounting', name: '财务', paths: ['人力/财务/行政>财务'], site: 'finance' },
-  { slug: 'Sales', name: '销售', paths: ['销售'], sitePath: '/jobs/xiaoshou/' },
+  { slug: 'Sales', name: '销售', paths: ['销售'], site: 'sales' },
   { slug: 'Securities', name: '证券基金期货', paths: ['金融>证券/基金/期货'], site: 'securities', types: ['Internship'] },
   { slug: 'Mechanical', name: '机械', paths: ['生产制造>机械设计/制造'], site: 'mechanical', types: ['Campus'] },
   { slug: 'Electrical', name: '电气自动化', paths: ['生产制造>电气/自动化'], site: 'electrical', types: ['Campus'] },
@@ -37,7 +37,7 @@ const TYPES = [
   { slug: 'Internship', value: 'intern', name: '实习' },
 ];
 const built = (d, t) => !d.types || d.types.includes(t.slug);
-const INDEX_REPO = 'jinliqiuzhi-2027-Campus-Jobs';
+const INDEX_REPO = 'jinliqiuzhi-2027-Jobs';
 const repoOf = (d, t) => `jinliqiuzhi-2027-${d.slug}-${t.slug}`;
 
 if (!KEY) throw new Error('缺少环境变量 JINLI_API_KEY');
@@ -59,16 +59,17 @@ const plan = direction
   }
   : {
     windowDays: 7, maxJobs: 300, maxPages: 10, groupBy: 'category',
-    recruitTypes: 'campus,intern', categoryPaths: [],
-    campaign: '2027_campus',
-    title: '2027 校招、秋招、实习岗位清单（每日更新）',
-    scope: '校招和实习岗位',
+    recruitTypes: 'campus,social,intern', categoryPaths: [],
+    campaign: '2027_jobs',
+    title: '2027 校招、社招、实习岗位清单（每日更新）',
+    scope: '校招、社招和实习岗位',
   };
 // 接口调用量：总仓库每天最多 10 次、27 个分方向仓库每个最多 3 次，合计每月不超过约 2730 次，在后台给这把密钥的月额度 3000 次以内
 
 const beijingDate = (date) => new Date(date.getTime() + 8 * 3600_000).toISOString().slice(0, 10);
 const today = beijingDate(new Date());
-// 请求号每次运行都不同：接口按请求号去重，同一天重跑（手动触发、GitHub 重试）用日期做请求号会被拒（12-16 实测 409）
+// 请求号每次运行都不同：接口按请求号去重，同一天重跑（手动触发、GitHub 重试）用日期做请求号会被拒（12-16 实测 409）。
+// 接口限请求号最长 64 位（open-api.guard.ts），不加前缀：密钥已标明是本机构，最长的 2027_software-engineer_internship 本机跑也只有 55 位
 const RUN = process.env.GITHUB_RUN_ID ? `${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}` : `local-${Date.now()}`;
 const from = beijingDate(new Date(Date.now() - (plan.windowDays - 1) * 86400_000));
 
@@ -78,7 +79,7 @@ async function page(n) {
   });
   for (const path of plan.categoryPaths) params.append('category_paths', path);
   const res = await fetch(`${API}/jobs?${params}`, {
-    headers: { Authorization: `Bearer ${KEY}`, 'X-Request-Id': `github-joblist-${plan.campaign}-${RUN}-${n}` },
+    headers: { Authorization: `Bearer ${KEY}`, 'X-Request-Id': `${plan.campaign}-${RUN}-${n}` },
   });
   if (!res.ok) throw new Error(`岗位接口 ${res.status}：${(await res.text()).slice(0, 300)}`);
   return res.json();
@@ -101,7 +102,7 @@ const picked = jobs.slice(0, plan.maxJobs);
 if (!picked.length) throw new Error(`${from}～${today} 没有拉到岗位，不覆盖旧清单`);
 
 const UTM = `utm_source=github&utm_medium=joblist&utm_campaign=${plan.campaign}`;
-const TYPE = { campus: '校招', intern: '实习' };
+const TYPE = { campus: '校招', social: '社招', intern: '实习' };
 const esc = (text) => String(text ?? '').replace(/\|/g, '｜').replace(/\s+/g, ' ').trim();
 const deadlineOf = (job) => {
   const d = job.deadline;
@@ -143,9 +144,9 @@ const cell = (d, t) => {
 const nav = `| 方向 | 校招 | 实习 |
 |---|---|---|
 ${DIRECTIONS.map((d) => `| ${d.name} | ${TYPES.map((t) => cell(d, t)).join(' | ')} |`).join('\n')}
-| 全部方向 | [近 7 天新岗位汇总](${ORG}/${INDEX_REPO}) | |`;
+| 全部方向 | [近 7 天新岗位汇总（校招/社招/实习）](${ORG}/${INDEX_REPO}) | |`;
 // 链回网站同方向的页面，让 GitHub 上的外链给网站方向页带权重
-const sitePage = direction && `${SITE}${direction.site ? `/jobs/directions/${type.value}/${direction.site}.html` : direction.sitePath}?utm_source=github&utm_medium=readme_site&utm_campaign=${plan.campaign}`;
+const sitePage = direction && `${SITE}/jobs/directions/${type.value}/${direction.site}.html?utm_source=github&utm_medium=readme_site&utm_campaign=${plan.campaign}`;
 
 const readme = `# ${plan.title}
 
