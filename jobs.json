@@ -251,67 +251,6 @@
       "last_seen_at": "2026-12-17T20:56:40.655962"
     },
     {
-      "id": 1212537,
-      "title": "Java开发实习生",
-      "company": "游族网络",
-      "brand": "游族网络",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3yYwYu2NARjf43BDEE2KbJue.ico",
-      "company_tags": [
-        "listed"
-      ],
-      "url": "https://app.mokahr.com/campus-recruitment/yoozoo/3728#/job/542953f6-e088-43da-997a-78d944a4330c",
-      "status": "open",
-      "cities": [
-        "上海"
-      ],
-      "locations": [
-        {
-          "country": "CN",
-          "province": "上海",
-          "city": "上海"
-        }
-      ],
-      "recruit_type": "intern",
-      "category": "技术",
-      "subcategory": "后端开发",
-      "category_l3": "Java",
-      "education_min": null,
-      "years_min": null,
-      "years_max": null,
-      "industries": [
-        "互联网/软件"
-      ],
-      "majors": [
-        "计算机类"
-      ],
-      "graduation_requirement": "计算机或相关专业27届毕业生，对游戏开发有浓厚兴趣。",
-      "major_requirement": "计算机或相关专业27届毕业生，对游戏开发有浓厚兴趣。",
-      "major_status": "required",
-      "overseas_students": null,
-      "experience_level": "fresh",
-      "experience_requirement": "有一定的游戏开发经验者优先",
-      "graduation_years": [
-        2027
-      ],
-      "accepts_fresh_grad": true,
-      "deadline": null,
-      "internship": null,
-      "salary_min": null,
-      "salary_max": null,
-      "skills": [
-        "至少一种编程语言，如Java等",
-        "数据结构",
-        "算法",
-        "计算机网络",
-        "并发编程",
-        "数据库",
-        "游戏开发基本概念和流程"
-      ],
-      "posted_at": "2026-12-16T08:40:29",
-      "first_seen_at": "2026-12-16T20:55:43.737170",
-      "last_seen_at": "2026-12-17T20:52:33.781010"
-    },
-    {
       "id": 1212078,
       "title": "AI Agent后端开发实习生",
       "company": "平安集团",
@@ -449,7 +388,7 @@
       "title": "服务端开发实习生",
       "company": "网易",
       "brand": "网易",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "internet",
         "listed"
@@ -635,7 +574,7 @@
       "title": "游戏服务器架构开发实习生",
       "company": "网易",
       "brand": "网易",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "internet",
         "listed"
@@ -701,7 +640,7 @@
       "title": "日常实习-Golang实习生-国际化事业群【MJ021033】",
       "company": "滴滴",
       "brand": "滴滴",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "internet",
         "unicorn",
@@ -761,7 +700,7 @@
       "title": "日常实习-后端研发实习生-网约车平台公司【MJ021029】",
       "company": "滴滴",
       "brand": "滴滴",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "internet",
         "unicorn",
@@ -1713,7 +1652,7 @@
       "title": "日常实习-后端研发实习生-CTO【MJ020979】",
       "company": "滴滴",
       "brand": "滴滴",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "internet",
         "unicorn",
@@ -1778,7 +1717,7 @@
       "title": "日常实习-后端研发实习生-DAG【MJ020981】",
       "company": "滴滴",
       "brand": "滴滴",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "internet",
         "unicorn",
@@ -1843,7 +1782,7 @@
       "title": "密码学与后量子密码研究实习生",
       "company": "网易",
       "brand": "网易",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "internet",
         "listed"
@@ -2570,7 +2509,7 @@
       "title": "日常实习-后端研发实习生-国际事业群【MJ020964】",
       "company": "滴滴",
       "brand": "滴滴",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "internet",
         "unicorn",
@@ -3007,7 +2946,7 @@
       "title": "广告技术开发实习生",
       "company": "网易",
       "brand": "网易",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "internet",
         "listed"
@@ -3076,7 +3015,7 @@
       "title": "广告技术开发实习生",
       "company": "网易云音乐",
       "brand": "网易云音乐",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "unicorn",
         "listed"
@@ -3203,7 +3142,7 @@
       "title": "推荐系统开发实习生",
       "company": "网易",
       "brand": "网易",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "internet",
         "listed"
@@ -3261,7 +3200,7 @@
       "title": "推荐系统开发实习生",
       "company": "网易云音乐",
       "brand": "网易云音乐",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "unicorn",
         "listed"
@@ -3989,7 +3928,7 @@
       "title": "机器人软件开发实习生-AI Agent方向",
       "company": "它石智航",
       "brand": "它石智航",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "unicorn",
         "ai_startup"
@@ -5719,7 +5658,7 @@
       "title": "AI  与流程⾃动化开发实习⽣-GS",
       "company": "博世(中国)投资有限公司",
       "brand": "博世",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "foreign"
       ],
@@ -6171,7 +6110,7 @@
       "title": "游戏工具开发实习生-Unity",
       "company": "完美世界",
       "brand": "完美世界",
-      "company_logo_url": "https://wcd-image-bucket-prod.oss-cn-zhangjiakou.aliyuncs.com/raw/3kA3dI2CJR732tU0e3XdNEi.png",
+      "company_logo_url": null,
       "company_tags": [
         "listed"
       ],
