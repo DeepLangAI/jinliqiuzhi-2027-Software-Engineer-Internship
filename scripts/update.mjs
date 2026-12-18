@@ -1,20 +1,22 @@
 // 每天从锦鲤岗位开放接口拉校招、实习在招岗位，生成 README.md 和 jobs.json。
-// 总仓库和 16 个分方向仓库共用这份脚本，各仓库的 config.json 决定生成哪一份：
-//   总仓库 {}；分方向仓库 {"direction":"Product","type":"Internship"}。
+// 总仓库和 34 个方向的 52 个分方向仓库共用这份脚本，各仓库的 config.json 决定生成哪一份：
+//   总仓库 {}；分方向仓库 {"direction":"Product-Manager","type":"Internship"}。
 // 只用 Node 自带模块。密钥从环境变量 JINLI_API_KEY 读，放在仓库 Actions secrets 里。
 import { readFile, writeFile } from 'node:fs/promises';
 
 const API = process.env.JINLI_API_BASE || 'https://api.jinliqiuzhi.com/v1';
 const KEY = process.env.JINLI_API_KEY;
 const SITE = 'https://jinliqiuzhi.com';
-const ORG = 'https://github.com/DeepLangAI';
+const ORG = 'https://github.com/jinliqiuzhi';
 const PAGE_SIZE = 100; // 开放接口单页上限
 const MAX_PER_COMPANY = 5; // 同一公司最多 5 条，避免一家批量发布的公司占满清单（12-16 首跑时一家占了几十条）
 
-// 分方向仓库对齐网站的岗位方向页（/jobs/directions/<campus|intern>/<site>.html，二级职类粒度，jobright 也是这个粒度）。
-// 2026-12-16 郭俊枫要求按梅老师的百度关键词词表和网站 SEO 做法规划；近 30 天不到 50 条的方向、类型不建仓库。
-// paths 是开放接口的 category_paths（「一级>二级」，多个取并集）；网站没有对应方向页的用 sitePath。
+// 分方向仓库覆盖岗位库全部有量一级/二级职类（2026-12-18 郭俊枫定：迁入 jinliqiuzhi 组织并补齐岗位库完整职类）。
+// 统一门槛：近 30 天开放岗位 ≥ 50 条建仓（不足 50 条的农林牧渔、旅游、高管等由总表 2027-Jobs 兜底覆盖）。
+// paths 是开放接口的 category_paths（「一级>二级」或「一级」，多个取并集）；
+// 网站有独立方向页的写 site（链到 /jobs/directions/<campus|intern>/<site>.html），其余写 sitePath 或默认回链 /jobs/<campus|intern>.html。
 const DIRECTIONS = [
+  // 首批 16 个方向（27 仓，均有独立方向页）
   { slug: 'Software-Engineer', name: '软件开发', paths: ['技术>后端开发', '技术>前端/移动开发'], site: 'backend' },
   { slug: 'AI', name: '人工智能', paths: ['技术>人工智能'], site: 'ai' },
   { slug: 'Data', name: '数据', paths: ['技术>数据'], site: 'data' },
@@ -23,7 +25,7 @@ const DIRECTIONS = [
   { slug: 'Hardware', name: '电子硬件', paths: ['技术>电子/硬件开发'], site: 'hardware' },
   { slug: 'Product-Manager', name: '产品经理', paths: ['产品>产品经理'], site: 'product' },
   { slug: 'Operations', name: '运营客服', paths: ['客服/运营>运营', '客服/运营>客服'], site: 'operations', note: '含新媒体运营、电商运营、直播运营、客服等岗位' },
-  { slug: 'Marketing', name: '市场营销', paths: ['市场/公关/广告>市场营销'], site: 'marketing' },
+  { slug: 'Marketing', name: '市场营销', paths: ['市场/公关/广告'], site: 'marketing', note: '含市场营销、品牌公关、推广投放与市场调研等岗位' },
   { slug: 'Accounting', name: '财务', paths: ['人力/财务/行政>财务'], site: 'finance' },
   { slug: 'Sales', name: '销售', paths: ['销售'], site: 'sales' },
   { slug: 'Securities', name: '证券基金期货', paths: ['金融>证券/基金/期货'], site: 'securities', types: ['Internship'] },
@@ -31,14 +33,33 @@ const DIRECTIONS = [
   { slug: 'Electrical', name: '电气自动化', paths: ['生产制造>电气/自动化'], site: 'electrical', types: ['Campus'] },
   { slug: 'Automotive', name: '汽车', paths: ['生产制造>汽车研发/制造'], site: 'auto', types: ['Campus'] },
   { slug: 'Biopharma', name: '生物医药', paths: ['医疗健康>生物医药'], site: 'biopharma', types: ['Campus'] },
+  // 2026-12-18 补齐岗位库完整职类（新增 18 个方向 / 25 仓）
+  { slug: 'Project-Management', name: '技术项目管理', paths: ['技术>项目管理'], types: ['Campus'] },
+  { slug: 'HR', name: '人力资源', paths: ['人力/财务/行政>人力资源'] },
+  { slug: 'Admin', name: '行政', paths: ['人力/财务/行政>行政'] },
+  { slug: 'Legal', name: '法务', paths: ['人力/财务/行政>法务'], sitePath: '/jobs/industries/consulting.html', types: ['Campus'] },
+  { slug: 'Finance', name: '金融银行保险', paths: ['金融>银行', '金融>保险', '金融>投融资', '金融>中后台'], sitePath: '/jobs/industries/finance.html', note: '含银行、保险、投融资与金融中后台岗位' },
+  { slug: 'Design', name: '设计', paths: ['设计'], types: ['Internship'], note: '含视觉/交互设计、游戏设计、工业及平面设计岗位' },
+  { slug: 'Quality-Safety', name: '质量安全', paths: ['生产制造>质量安全'], sitePath: '/jobs/industries/manufacturing.html' },
+  { slug: 'Manufacturing-Ops', name: '生产营运', paths: ['生产制造>生产营运'], sitePath: '/jobs/industries/manufacturing.html', types: ['Campus'] },
+  { slug: 'Chemical', name: '化工', paths: ['生产制造>化工'], sitePath: '/jobs/industries/chemicals.html', types: ['Campus'] },
+  { slug: 'Energy-Environment', name: '能源环保', paths: ['生产制造>能源/地质', '生产制造>环保'], sitePath: '/jobs/industries/energy.html', types: ['Campus'] },
+  { slug: 'Medical', name: '医疗临床', paths: ['医疗健康>医生/医技', '医疗健康>临床试验', '医疗健康>护士/护理', '医疗健康>医疗器械'], sitePath: '/jobs/industries/biopharma.html', types: ['Campus'], note: '含医生/医技、临床试验、护理与医疗器械岗位' },
+  { slug: 'Construction', name: '建筑工程', paths: ['房地产/建筑'], sitePath: '/jobs/industries/construction.html', types: ['Campus'], note: '含工程管理、建筑规划设计与物业开发岗位' },
+  { slug: 'Supply-Chain', name: '供应链物流', paths: ['供应链/物流'], sitePath: '/jobs/industries/logistics.html', types: ['Campus'], note: '含物流、仓储与交通运输岗位' },
+  { slug: 'Procurement-Trade', name: '采购贸易', paths: ['采购/贸易'], types: ['Campus'], note: '含采购与进出口贸易岗位' },
+  { slug: 'Education', name: '教育培训', paths: ['教育培训'], sitePath: '/jobs/industries/education.html', types: ['Campus'], note: '含教师、教研与教育产品研发岗位' },
+  { slug: 'Media', name: '传媒影视直播', paths: ['直播/影视/传媒'], note: '含影视媒体、采编写作与直播岗位' },
+  { slug: 'Consulting', name: '咨询翻译法律', paths: ['咨询/翻译/法律'], sitePath: '/jobs/industries/consulting.html', note: '含管理咨询、调研分析、翻译与律师岗位' },
+  { slug: 'Service', name: '零售餐饮服务', paths: ['服务业'], sitePath: '/jobs/industries/consumer.html', note: '含零售管培、餐饮运营与酒店服务岗位' },
 ];
 const TYPES = [
   { slug: 'Campus', value: 'campus', name: '校招' },
   { slug: 'Internship', value: 'intern', name: '实习' },
 ];
 const built = (d, t) => !d.types || d.types.includes(t.slug);
-const INDEX_REPO = 'jinliqiuzhi-2027-Jobs';
-const repoOf = (d, t) => `jinliqiuzhi-2027-${d.slug}-${t.slug}`;
+const INDEX_REPO = '2027-Jobs';
+const repoOf = (d, t) => `2027-${d.slug}-${t.slug}`;
 
 if (!KEY) throw new Error('缺少环境变量 JINLI_API_KEY');
 const config = JSON.parse(await readFile('config.json', 'utf8'));
@@ -64,7 +85,7 @@ const plan = direction
     title: '2027 校招、社招、实习岗位清单（每日更新）',
     scope: '校招、社招和实习岗位',
   };
-// 接口调用量：总仓库每天最多 10 次、27 个分方向仓库每个最多 3 次，合计每月不超过约 2730 次，在后台给这把密钥的月额度 3000 次以内
+// 接口调用量：总仓库每天最多 10 次、52 个分方向仓库每个最多 3 次，合计每月不超过约 4980 次，在后台给这把密钥的月额度 8000 次以内
 
 const beijingDate = (date) => new Date(date.getTime() + 8 * 3600_000).toISOString().slice(0, 10);
 const today = beijingDate(new Date());
@@ -145,8 +166,13 @@ const nav = `| 方向 | 校招 | 实习 |
 |---|---|---|
 ${DIRECTIONS.map((d) => `| ${d.name} | ${TYPES.map((t) => cell(d, t)).join(' | ')} |`).join('\n')}
 | 全部方向 | [近 7 天新岗位汇总（校招/社招/实习）](${ORG}/${INDEX_REPO}) | |`;
-// 链回网站同方向的页面，让 GitHub 上的外链给网站方向页带权重
-const sitePage = direction && `${SITE}/jobs/directions/${type.value}/${direction.site}.html?utm_source=github&utm_medium=readme_site&utm_campaign=${plan.campaign}`;
+// 链回网站同方向或同行业的页面，让 GitHub 上的外链给网站核心页带权重
+const siteUrlPath = direction && (
+  direction.site
+    ? `/jobs/directions/${type.value}/${direction.site}.html`
+    : (direction.sitePath || `/jobs/${type.value}.html`)
+);
+const sitePage = siteUrlPath && `${SITE}${siteUrlPath}?utm_source=github&utm_medium=readme_site&utm_campaign=${plan.campaign}`;
 
 const readme = `# ${plan.title}
 
