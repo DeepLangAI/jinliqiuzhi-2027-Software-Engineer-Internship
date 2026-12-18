@@ -1,8 +1,8 @@
 # 2027 软件开发实习岗位清单（每日更新）
 
-最近 30 天企业官网新发布的软件开发方向的实习岗位，共 100 个，每天自动更新。
+最近 30 天企业官网新发布的软件开发方向的实习岗位，共 99 个，每天自动更新。
 
-最近更新：2026-12-17（北京时间）
+最近更新：2026-12-18（北京时间）
 
 > 一份简历批量投递这些岗位：[锦鲤求职 AI 自动网申](https://jinliqiuzhi.com/auto-apply.html?utm_source=github&utm_medium=readme_cta&utm_campaign=2027_software-engineer_internship)，AI 帮你在企业官网填表，登录、验证码和最终提交由你本人确认。
 
@@ -28,24 +28,25 @@
 | 电气自动化 | [电气自动化校招](https://github.com/DeepLangAI/jinliqiuzhi-2027-Electrical-Campus) | — |
 | 汽车 | [汽车校招](https://github.com/DeepLangAI/jinliqiuzhi-2027-Automotive-Campus) | — |
 | 生物医药 | [生物医药校招](https://github.com/DeepLangAI/jinliqiuzhi-2027-Biopharma-Campus) | — |
-| 全部方向 | [近 7 天新岗位汇总](https://github.com/DeepLangAI/jinliqiuzhi-2027-Campus-Jobs) | |
+| 全部方向 | [近 7 天新岗位汇总（校招/社招/实习）](https://github.com/DeepLangAI/jinliqiuzhi-2027-Jobs) | |
 
 ## 目录
 
-- [后端开发](#后端开发)（78）
-- [前端/移动开发](#前端移动开发)（22）
+- [后端开发](#后端开发)（75）
+- [前端/移动开发](#前端移动开发)（24）
 
 ## 后端开发
 
 | 公司 | 岗位 | 城市 | 发布日 | 截止 | 投递 |
 |---|---|---|---|---|---|
+| 亚信科技 | 后端开发技术类实习生_运营商服务事业群 | 成都 | 2026-12-17 | — | [投递](https://jinliqiuzhi.com/jobs/1213894.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
+| 快手 | 商业化广告开发实习生-【海外】 | 北京 | 2026-12-17 | — | [投递](https://jinliqiuzhi.com/jobs/1213966.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
 | 游族网络 | Java开发实习生 | 上海 | 2026-12-16 | — | [投递](https://jinliqiuzhi.com/jobs/1212537.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
 | 中国平安 | AI Agent后端开发实习生 | 深圳 | 2026-12-16 | — | [投递](https://jinliqiuzhi.com/jobs/1212078.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
 | 网易 | 服务端开发实习生 | 杭州 | 2026-12-16 | — | [投递](https://jinliqiuzhi.com/jobs/1212475.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
 | Volvo Cars | Digital Software Developer Intern / 数字化开发实习生 | 上海 | 2026-12-15 | — | [投递](https://jinliqiuzhi.com/jobs/1210117.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
 | 蔚来 | 冬季实习-AI软件研发工程师（工业化&供应链领域） | 上海、合肥 | 2026-12-15 | — | [投递](https://jinliqiuzhi.com/jobs/1209335.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
 | 网易 | 游戏服务器架构开发实习生 | 上海 | 2026-12-15 | — | [投递](https://jinliqiuzhi.com/jobs/1210049.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
-| 顺丰 | Java实习生 | — | 2026-12-15 | — | [投递](https://jinliqiuzhi.com/jobs/1210154.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
 | 滴滴 | 日常实习-Golang实习生-国际化事业群【MJ021033】 | 北京 | 2026-12-14 | — | [投递](https://jinliqiuzhi.com/jobs/1207673.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
 | 滴滴 | 日常实习-后端研发实习生-网约车平台公司【MJ021029】 | 北京 | 2026-12-14 | — | [投递](https://jinliqiuzhi.com/jobs/1207676.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
 | 字节跳动 | 服务端研发工程师实习生 - 业务中台 | 北京 | 2026-12-14 | — | [投递](https://jinliqiuzhi.com/jobs/1206551.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
@@ -113,15 +114,13 @@
 | 德赛西威 | 云端软件开发实习生（南京） | 南京 | 2026-11-20 | — | [投递](https://jinliqiuzhi.com/jobs/1211609.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
 | 作业帮教育科技 | AI应用开发工程师（架构研发）-27实习转正 | 北京 | 2026-11-19 | — | [投递](https://jinliqiuzhi.com/jobs/1157744.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
 | 作业帮 | AI应用开发工程师（架构研发）-27实习转正 | 北京 | 2026-11-19 | — | [投递](https://jinliqiuzhi.com/jobs/1157693.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
-| Apple | Software Engineering Intern (Full-Stack & AI Integration) - Shanghai | 上海 | 2026-11-19 | — | [投递](https://jinliqiuzhi.com/jobs/1152502.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
-| 月之暗面 | Kimi Plugin Harness 实习生 | 上海、北京 | 2026-11-18 | — | [投递](https://jinliqiuzhi.com/jobs/1153901.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
-| 小红书 | 国际化后端开发实习生 | 北京、深圳 | 2026-11-18 | — | [投递](https://jinliqiuzhi.com/jobs/1152157.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
-| 百度 | 负载均衡网关研发实习（J107246） | 北京 | 2026-11-18 | — | [投递](https://jinliqiuzhi.com/jobs/1152072.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91) |
 
 ## 前端/移动开发
 
 | 公司 | 岗位 | 城市 | 发布日 | 截止 | 投递 |
 |---|---|---|---|---|---|
+| 快手 | AI应用开发实习生（游戏制作方向）-【海外】 | 北京 | 2026-12-17 | — | [投递](https://jinliqiuzhi.com/jobs/1213963.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%89%8D%E7%AB%AF%2F%E7%A7%BB%E5%8A%A8%E5%BC%80%E5%8F%91) |
+| 小红书 | 【2028实习】PE工程师实习生（全栈）- 社区内容 | 北京、上海 | 2026-12-17 | — | [投递](https://jinliqiuzhi.com/jobs/1214696.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%89%8D%E7%AB%AF%2F%E7%A7%BB%E5%8A%A8%E5%BC%80%E5%8F%91) |
 | 快手 | AI应用开发实习生（AIGC方向）-【海外】 | 北京 | 2026-12-16 | — | [投递](https://jinliqiuzhi.com/jobs/1211785.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%89%8D%E7%AB%AF%2F%E7%A7%BB%E5%8A%A8%E5%BC%80%E5%8F%91) |
 | 瑞幸咖啡 | 【HR-AI技术产品经理实习生】瑞幸咖啡・人力资源部 | 北京 | 2026-12-11 | — | [投递](https://jinliqiuzhi.com/jobs/1204971.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%89%8D%E7%AB%AF%2F%E7%A7%BB%E5%8A%A8%E5%BC%80%E5%8F%91) |
 | 美团 | 自动驾驶数据开发实习生 | 北京 | 2026-12-07 | — | [投递](https://jinliqiuzhi.com/jobs/1195350.html?utm_source=github&utm_medium=joblist&utm_campaign=2027_software-engineer_internship&utm_content=%E5%89%8D%E7%AB%AF%2F%E7%A7%BB%E5%8A%A8%E5%BC%80%E5%8F%91) |
